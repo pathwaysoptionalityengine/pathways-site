@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathways Optionality Engine — See Who Your Child Is Becoming</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --rust: #b85c38;
+    --forest: #2d4a3e;
+    --muted: #7a7068;
+    --border: #ddd5c8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.55rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--forest); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-left {
+    padding: 7rem 3.5rem 5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; right: 0; top: 15%; bottom: 15%;
+    width: 1px; background: var(--border);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--rust);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4.5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.6rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4a4440;
+    max-width: 480px;
+    margin-bottom: 2.8rem;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+  .hero-audience {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .ownership-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.2rem;
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-left: 3px solid var(--forest);
+    max-width: 480px;
+  }
+  .ownership-item {
+    font-size: 0.78rem;
+    color: var(--forest);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .ownership-divider {
+    color: var(--border);
+    font-size: 0.78rem;
+  }
+
+  .cta-group { display: flex; flex-direction: column; gap: 1rem; max-width: 380px; }
+  .cta-primary {
+    background: var(--rust);
+    color: white;
+    padding: 1.1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .cta-primary:hover { background: #9d4a2c; transform: translateY(-2px); }
+  .cta-primary .price-tag {
+    background: rgba(255,255,255,0.2);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .cta-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .cta-note strong { color: var(--ink); }
+
+  /* HERO RIGHT */
+  .hero-right {
+    background: var(--cream);
+    padding: 7rem 4rem 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '"';
+    position: absolute; top: -2rem; left: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem; line-height: 1;
+    color: var(--gold-light);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .testimonial-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+  .testimonial-card:nth-child(2) { animation-delay: 0.15s; margin-left: 1.5rem; }
+  .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .testimonial-card p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #3a3530;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .testimonial-author {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* PROBLEM SECTION */
+  .problem {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .problem h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.8rem;
+  }
+  .problem h2 em { font-style: italic; color: var(--gold); }
+  .problem p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #c8bfb3;
+    margin-bottom: 1rem;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat-box {
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    padding: 1.8rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-box:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: #8a8078;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  /* WHAT YOU GET */
+  .what-you-get {
+    padding: 7rem 5rem;
+    background: var(--warm-white);
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+  }
+  .section-header .eyebrow { justify-content: center; }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .section-header p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .report-preview {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .report-mock {
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(26,23,20,0.08), 0 4px 16px rgba(26,23,20,0.04);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .report-mock::before {
+    content: 'SAMPLE REPORT';
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 0.2rem 0.5rem;
+  }
+  .report-header { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--cream); }
+  .report-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .report-meta { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+  .report-section { margin-bottom: 1.5rem; }
+  .report-section-title {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rust);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .report-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .career-cluster {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.8rem; background: var(--cream); margin-bottom: 0.5rem;
+  }
+  .cluster-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--gold); min-width: 28px;
+  }
+  .cluster-info { flex: 1; }
+  .cluster-name { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.1rem; }
+  .cluster-soc { font-size: 0.72rem; color: var(--muted); }
+  .cluster-bar { height: 4px; background: var(--border); margin-top: 0.4rem; }
+  .cluster-bar-fill { height: 100%; background: var(--forest); }
+
+  .alert-box {
+    background: #fef7f0; border-left: 3px solid var(--rust);
+    padding: 0.9rem 1rem; margin-bottom: 0.5rem;
+  }
+  .alert-title { font-size: 0.78rem; font-weight: 700; color: var(--rust); margin-bottom: 0.2rem; }
+  .alert-text { font-size: 0.75rem; color: #5a4a40; line-height: 1.5; }
+
+  .next-step { display: flex; gap: 0.8rem; margin-bottom: 0.7rem; align-items: flex-start; }
+  .next-step-num {
+    width: 22px; height: 22px; background: var(--forest); color: white;
+    font-size: 0.7rem; font-weight: 700; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .next-step-text { font-size: 0.78rem; color: #4a4440; line-height: 1.5; }
+  .next-step-text strong { color: var(--ink); display: block; margin-bottom: 0.1rem; }
+
+  .feature-list { list-style: none; }
+  .feature-list li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-icon {
+    width: 36px; height: 36px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .feature-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .feature-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  .how-it-works {
+    background: var(--cream);
+    padding: 7rem 5rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+  .step {
+    background: var(--cream);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .step p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+  .step .step-time {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--rust); margin-top: 1rem;
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 7rem 5rem;
+    background: var(--warm-white);
+    text-align: center;
+  }
+  .pricing-card {
+    max-width: 480px;
+    margin: 0 auto;
+    border: 2px solid var(--ink);
+    padding: 3rem;
+    position: relative;
+    background: white;
+  }
+  .pricing-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--rust); color: white;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.3rem 1rem;
+    white-space: nowrap;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    margin: 1rem 0 0.3rem;
+    line-height: 1;
+  }
+  .price sup { font-size: 1.8rem; vertical-align: super; }
+  .price-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+  .price-includes {
+    text-align: left;
+    margin: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+  .price-includes li {
+    list-style: none;
+    font-size: 0.9rem;
+    padding: 0.45rem 0;
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    color: #3a3530;
+  }
+  .price-includes li::before {
+    content: '✓';
+    color: var(--forest);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .cta-full {
+    display: block; width: 100%;
+    background: var(--rust); color: white;
+    padding: 1.1rem;
+    font-size: 1rem; font-weight: 700;
+    border: none; cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .cta-full:hover { background: #9d4a2c; transform: translateY(-2px); }
+  .guarantee {
+    margin-top: 1.2rem;
+    font-size: 0.78rem; color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* FOR WHOM */
+  .for-whom {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .for-whom h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; line-height: 1.15;
+  }
+  .for-whom h2 em { font-style: italic; color: var(--gold); }
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .persona {
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .persona:hover { border-color: var(--gold); background: rgba(201, 168, 76, 0.05); }
+  .persona-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .persona-desc { font-size: 0.88rem; color: #b0a898; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: #8a8078;
+    padding: 3rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #2a2520;
+  }
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--cream);
+    font-weight: 700;
+  }
+  footer .logo span { color: var(--gold); }
+  footer p { font-size: 0.78rem; line-height: 1.5; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .hero-left > * {
+    animation: slideIn 0.7s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-left::after { display: none; }
+    .hero-right { display: none; }
+    .problem { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .what-you-get { padding: 4rem 2rem; }
+    .report-preview { grid-template-columns: 1fr; }
+    .how-it-works { padding: 4rem 2rem; }
+    .steps { grid-template-columns: 1fr; }
+    .pricing { padding: 4rem 2rem; }
+    .for-whom { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2.5rem; }
+    .persona-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Pathways <span>Optionality Engine</span></a>
+  <a class="nav-cta" href="#pricing">Get Your Report — $49</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Founding Family Offer — Limited to 50 Families</div>
+    <h1>See who your child is becoming — <em>and own the record no school will give you.</em></h1>
+    <p class="hero-audience">For homeschool families, microschools, co-ops, and every non-traditional learner the system overlooked.</p>
+    <p class="hero-sub">
+      Your child's obsession with Minecraft, Roblox, or Kerbal Space Program isn't a distraction.
+      It's <strong>signal.</strong> We translate what they already love into a verified career
+      pathway, a portable credential record, and the academic alerts no counselor is giving you —
+      starting at age 10, not 9th grade.
+    </p>
+    <div class="ownership-bar">
+      <span class="ownership-item">🔒 We never sell your child's data</span>
+      <span class="ownership-divider">·</span>
+      <span class="ownership-item">We never show them ads</span>
+      <span class="ownership-divider">·</span>
+      <span class="ownership-item">The record is yours — forever</span>
+    </div>
+    <div class="cta-group">
+      <a href="#pricing" class="cta-primary">
+        Claim Your Founding Family Report
+        <span class="price-tag">$49</span>
+      </a>
+      <p class="cta-note">
+        Delivered within <strong>7 business days.</strong> Includes your child's career pathway,
+        academic alerts, transcript language, and 3 specific next steps.
+        Founding families <strong>lock in their annual rate</strong> for life.
+      </p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="testimonial-card">
+      <p>"This was surprisingly good. Academic checkpoints and credit framing are what a lot of homeschool parents are going to find most valuable. We are immediately going to relook our science curriculum as a result of the feedback."</p>
+      <div class="testimonial-author">Founding Family — Beta Feedback</div>
+    </div>
+    <div class="testimonial-card" style="margin-left:1.5rem;">
+      <p>"I appreciate how clearly you broke everything down — the structure makes it easy for parents to understand where their child stands and what next steps they can take. I especially liked the career clustering and growth match sections — it gives parents meaningful talking points to use with their child."</p>
+      <div class="testimonial-author">Founding Family — Beta Feedback</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-author" style="font-size:0.72rem; color:var(--rust); margin-bottom:0.8rem;">Founding Cohort — Now Open</div>
+      <p style="font-style:normal; font-size:0.95rem; line-height:1.65; color:#3a3530;">Be one of the first 50 families. Your feedback directly shapes what we build next, and founding families lock in the lowest annual rate we'll ever offer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div>
+    <h2>The system was built for a student who no longer exists.</h2>
+    <p>College and career platforms ask your child to fit into a dropdown menu. "Do you like animals? People? Numbers?" These standardized surveys were designed for 1980s job markets, administered to kids too young to know what they want — and owned by the district, not the family.</p>
+    <p>When your child switches schools, moves states, starts homeschooling, or simply graduates — the record disappears. It was never yours to begin with. Naviance, Xello, SchooLinks: every platform hands the data back to administrators, not parents.</p>
+    <p>Meanwhile, your child is spending 8 hours building redstone circuits, writing Python mods, and managing online communities. Skills the transcript never captures. Skills employers now pay premium rates for. And no tool — anywhere — is connecting those dots for families before 9th grade.</p>
+    <p>The $3 billion private consulting industry exists because wealthy families figured this out. We exist to give everyone else the same advantage — and to make sure the record belongs to you.</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="stat-number">$3B</div>
+      <div class="stat-label">Private college consulting industry — inaccessible to most families</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">14%</div>
+      <div class="stat-label">Higher degree completion rate for students who take Algebra I in 8th grade</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">K–8</div>
+      <div class="stat-label">The discovery years — every existing tool is district-owned and disappears the moment your child leaves</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">923</div>
+      <div class="stat-label">Career profiles in the federal career database, mapped to your child's skills and interests</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="what-you-get">
+  <div class="section-header">
+    <div class="eyebrow">The Founding Family Report</div>
+    <h2>What's inside your $49 report</h2>
+    <p>Every report is hand-researched by a human analyst using the same federal career database used by the US Department of Labor.</p>
+  </div>
+  <div class="report-preview">
+    <div class="report-mock">
+      <div class="report-header">
+        <div class="report-title">Pathways Optionality Engine — Founding Family Report</div>
+        <div class="report-meta">STUDENT: ALEX, AGE 12 · PREPARED JANUARY 2026 · ANALYST: OE TEAM</div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">Top Career Clusters</div>
+        <div class="career-cluster">
+          <div class="cluster-rank">1</div>
+          <div class="cluster-info">
+            <div class="cluster-name">Software Developer / Game Designer</div>
+            <div class="cluster-soc">SOC 15-1252 · Median salary $127,260/yr</div>
+            <div class="cluster-bar"><div class="cluster-bar-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+        <div class="career-cluster">
+          <div class="cluster-rank">2</div>
+          <div class="cluster-info">
+            <div class="cluster-name">Systems Architect / Infrastructure Engineer</div>
+            <div class="cluster-soc">SOC 15-1299 · Median salary $96,400/yr</div>
+            <div class="cluster-bar"><div class="cluster-bar-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+        <div class="career-cluster">
+          <div class="cluster-rank">3</div>
+          <div class="cluster-info">
+            <div class="cluster-name">Technical Project Manager</div>
+            <div class="cluster-soc">SOC 11-3021 · Median salary $98,580/yr</div>
+            <div class="cluster-bar"><div class="cluster-bar-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">⚠ Academic Pathway Alerts</div>
+        <div class="alert-box">
+          <div class="alert-title">🔴 ALGEBRA I WINDOW — ACTION REQUIRED BY FALL 2026</div>
+          <div class="alert-text">Alex's STEM trajectory requires Pre-Algebra by 7th grade to reach Calculus by 11th. Students who miss this window are statistically 14% less likely to complete STEM degrees. Enroll in Pre-Algebra this spring.</div>
+        </div>
+        <div class="alert-box">
+          <div class="alert-title">🟡 PHYSICS OVER BIOLOGY — College Prep Note</div>
+          <div class="alert-text">For engineering and CS programs, Physics is significantly more predictive of success than AP Biology. Prioritize Physics when scheduling 9th-10th grade science.</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">Next 3 Steps</div>
+        <div class="next-step">
+          <div class="next-step-num">1</div>
+          <div class="next-step-text">
+            <strong>Enroll: Python for Game Developers (Outschool)</strong>
+            Alex's Minecraft modding interest maps directly to Python. This class formalizes skills already being developed. ~$45, 8 sessions.
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="next-step-num">2</div>
+          <div class="next-step-text">
+            <strong>Join: 4-H Robotics / STEM Club (Local Chapter)</strong>
+            Provides peer community, project-based credentials, and mentor relationships for letters of recommendation.
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="next-step-num">3</div>
+          <div class="next-step-text">
+            <strong>Read: "The Art of Problem Solving" Vol. 1</strong>
+            Foundational math enrichment that signals serious academic intent to competitive programs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="feature-list">
+      <li>
+        <div class="feature-icon">🎯</div>
+        <div>
+          <div class="feature-title">O*NET Career Cluster Mapping</div>
+          <div class="feature-desc">Your child's top 3 career matches, linked to real Bureau of Labor Statistics occupational data with current median salaries and growth projections.</div>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">⚠️</div>
+        <div>
+          <div class="feature-title">Academic Pathway Alerts</div>
+          <div class="feature-desc">Red and yellow flags for course selection decisions that must be made NOW — before a door closes. The Algebra I window, Physics vs. Biology, foreign language continuity.</div>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">📋</div>
+        <div>
+          <div class="feature-title">Homeschool Transcript Language</div>
+          <div class="feature-desc">Professional course descriptions converting informal activities into college-ready credits. Common App and HSLDA compliant.</div>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🗺️</div>
+        <div>
+          <div class="feature-title">3 Actionable Next Steps</div>
+          <div class="feature-desc">Specific class recommendations (Outschool, local 4-H), book suggestions, and program opportunities — matched to your child's age, interests, and goals.</div>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🔒</div>
+        <div>
+          <div class="feature-title">Founding Family Rate Lock</div>
+          <div class="feature-desc">First 50 families lock in our annual subscription price when the full platform launches. You'll never pay more.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="section-header">
+    <div class="eyebrow">The Process</div>
+    <h2>How it works</h2>
+    <p>No algorithms. No surveys. A human analyst who actually thinks about your child specifically.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>You complete the intake form</h3>
+      <p>A 15-minute questionnaire about your child's top activities, approximate hours per week, age, grade level, and your primary goal (college prep, career exploration, or homeschool transcript).</p>
+      <span class="step-time">15 minutes</span>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>A human analyst researches your child</h3>
+      <p>We use the U.S. Department of Labor's O*NET database to map your child's specific interests to real career occupations. No AI hallucinations. No generic outputs. A real person builds this by hand.</p>
+      <span class="step-time">3–5 business days</span>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>You receive a professional report</h3>
+      <p>A polished PDF delivered to your inbox. Includes career clusters, academic alerts, transcript language (homeschoolers), and specific next steps. Plus a 20-minute review call to walk through the findings.</p>
+      <span class="step-time">Delivered in 7 days</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header">
+    <div class="eyebrow">Founding Family Offer</div>
+    <h2>Simple, honest pricing</h2>
+    <p>We're charging for this because a parent who pays $49 is a parent who will actually use the report. Founding families also lock in our future subscription rate.</p>
+  </div>
+  <div class="pricing-card">
+    <div class="pricing-badge">Founding Family — First 50 Only</div>
+    <div style="font-size:0.78rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-top:0.5rem;">One-Time Report</div>
+    <div class="price"><sup>$</sup>49</div>
+    <div class="price-desc">vs. $300–500 for an hour with an independent consultant</div>
+    <ul class="price-includes">
+      <li>Full O*NET career cluster analysis (top 3 matches)</li>
+      <li>Academic pathway alerts with specific action items</li>
+      <li>Homeschool transcript language (Common App ready)</li>
+      <li>3 personalized next steps with specific resources</li>
+      <li>20-minute review call with your analyst</li>
+      <li>Founding Family rate lock on full platform launch</li>
+    </ul>
+    <p class="guarantee" style="margin-top:0; margin-bottom:1.2rem;">🔒 If the report doesn't give you at least one insight you couldn't have found yourself, we'll refund every penny. No questions.</p>
+    <a href="https://buy.stripe.com/REPLACE_WITH_YOUR_PAYMENT_LINK" class="cta-full">Claim Your Founding Family Report →</a>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom">
+  <div>
+    <h2>Built for the families the system <em>forgot.</em></h2>
+  </div>
+  <div class="persona-grid">
+    <div class="persona">
+      <div class="persona-label">The Homeschool Family</div>
+      <div class="persona-desc">You need professional transcript language for the Common App counselor section. You need someone to tell you what your child's 200 hours of coding actually translate to in college admissions terms.</div>
+    </div>
+    <div class="persona">
+      <div class="persona-label">The "My Kid Is Different" Parent</div>
+      <div class="persona-desc">Your child doesn't fit the standard mold. They're obsessed with something specific and deep. School doesn't see it. You need a framework that does.</div>
+    </div>
+    <div class="persona">
+      <div class="persona-label">The Early-Advantage Seeker</div>
+      <div class="persona-desc">Your child is 9–12 years old. You want to know now — before the course selection decisions are made — which direction to steer. The $30K consultants your neighbors are hiring start too late.</div>
+    </div>
+    <div class="persona">
+      <div class="persona-label">The Anxious Planner</div>
+      <div class="persona-desc">College admissions feels like a black box and your child has no "hook." You want a plan, not reassurance. You want specific steps with specific deadlines.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Pathways <span>Optionality Engine</span></div>
+  <p>
+    Questions? <a href="mailto:hello@pathwaysengine.com">hello@pathwaysengine.com</a><br>
+    <a href="privacy-policy.html">Privacy Policy</a> · COPPA compliant · Parent-gated · We never sell your child's data · No ads, ever · The record is yours
+  </p>
+</footer>
+
+</body>
+</html>
